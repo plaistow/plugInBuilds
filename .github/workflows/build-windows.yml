@@ -1,0 +1,26 @@
+name: Build Windows plug-ins
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        working-directory: vocoderGridSkin
+        run: cmake -B build -A x64
+
+      - name: Build
+        working-directory: vocoderGridSkin
+        run: cmake --build build --config Release --target VocoderGridSkin_VST3 --parallel
+
+      - name: Upload the finished plug-in
+        uses: actions/upload-artifact@v4
+        with:
+          name: vocoderGrid-Skin-VST3
+          path: vocoderGridSkin/build/*_artefacts/Release/VST3
